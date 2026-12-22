@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d5a3d"/>
+      <stop offset="100%" stop-color="#6fa078"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g3)"/>
+  <g fill="#ffffff" opacity="0.92" font-family="'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">
+    <text x="800" y="420" font-size="86" font-weight="700">학교 생활 사진 3</text>
+    <text x="800" y="500" font-size="36" opacity="0.85">Hero Slide Placeholder</text>
+    <text x="800" y="560" font-size="26" opacity="0.7">자동 슬라이드 · 좌우 화살표 · 도트 네비</text>
+  </g>
+</svg>

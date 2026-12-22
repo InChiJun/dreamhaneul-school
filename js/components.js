@@ -1,0 +1,109 @@
+/* =========================================================
+   드림하늘학교 · 사이트 공통 컴포넌트 (Web Components)
+   ─────────────────────────────────────────────────────────
+   각 페이지에 중복되던 헤더·푸터·플로팅 UI 를 한 곳에 모은다.
+   메뉴·브랜드 정보는 아래 데이터 객체에서만 관리하면 된다.
+
+   사용:
+     <site-header active="home"></site-header>   ← index.html
+     <site-header active="news"></site-header>   ← news.html, news-post.html
+     <site-footer></site-footer>
+     <site-overlay></site-overlay>
+
+   이 파일은 동기(sync) 스크립트로 <head> 에서 로드해 본문 파싱 전에
+   define() 이 실행되도록 한다. 그래야 FOUC 없이 즉시 업그레이드된다.
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  /* ── 사이트 데이터: 이 두 객체만 고치면 전 페이지에 반영 ── */
+
+  /** 메뉴 항목 (모두 페이지 단위 링크 — 해시 앵커 없음) */
+  const NAV_ITEMS = [
+    { key: 'intro', label: '학교 소개', href: './' },
+    { key: 'news',  label: '학교 소식', href: 'news.html' },
+  ];
+
+  /** 브랜드/단체 정보 */
+  const BRAND = {
+    school:      '드림하늘학교',
+    affiliation: '사단법인 하늘교육선교회 부설 대안교육기관',
+    org:         '하늘교육선교회',
+    orgLegal:    '사단법인 하늘교육선교회',
+    address:     '서울특별시 ○○구 ○○로 00',
+    phone:       '02-1234-5678',
+  };
+
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  /* ── <site-header active="..."> ── */
+  class SiteHeader extends HTMLElement {
+    connectedCallback() {
+      const active = this.getAttribute('active') || 'home';
+      const isHome = active === 'home';
+
+      const navHtml = NAV_ITEMS.map((it) => {
+        const cls = it.key === active ? ' class="is-active" aria-current="page"' : '';
+        return `<li><a href="${esc(it.href)}"${cls}>${esc(it.label)}</a></li>`;
+      }).join('');
+
+      const homeHref = './';
+
+      this.innerHTML = `
+        <a href="#main" class="skip-link">본문 바로가기</a>
+        <header class="site-header">
+          <div class="container header-inner">
+            <a href="${esc(homeHref)}" class="brand" aria-label="${esc(BRAND.school)} 홈">
+              <img src="images/brand/logo.png" alt="" class="brand__logo" width="44" height="44">
+              <span class="brand__text">
+                <span class="brand__name">${esc(BRAND.school)}</span>
+                <span class="brand__sub">${esc(BRAND.affiliation)}</span>
+              </span>
+            </a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">
+              <span></span><span></span><span></span>
+            </button>
+            <nav id="primary-nav" class="primary-nav" aria-label="주요 메뉴">
+              <ul>${navHtml}</ul>
+            </nav>
+          </div>
+        </header>
+      `;
+    }
+  }
+
+  /* ── <site-footer> ── */
+  class SiteFooter extends HTMLElement {
+    connectedCallback() {
+      const year = new Date().getFullYear();
+      this.innerHTML = `
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <div>
+              <p class="footer__brand">${esc(BRAND.school)} · ${esc(BRAND.org)}</p>
+              <p class="footer__address">${esc(BRAND.address)} · ${esc(BRAND.phone)}</p>
+            </div>
+            <p class="footer__copy">© <span id="year">${year}</span> ${esc(BRAND.orgLegal)}. All rights reserved.</p>
+          </div>
+        </footer>
+      `;
+    }
+  }
+
+  /* ── <site-overlay>: 맨위로 버튼 + 토스트 ── */
+  class SiteOverlay extends HTMLElement {
+    connectedCallback() {
+      this.innerHTML = `
+        <button class="to-top" type="button" aria-label="맨 위로 이동" hidden>↑</button>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      `;
+    }
+  }
+
+  customElements.define('site-header', SiteHeader);
+  customElements.define('site-footer', SiteFooter);
+  customElements.define('site-overlay', SiteOverlay);
+})();

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d8b8"/>
+      <stop offset="100%" stop-color="#b89060"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#pg)"/>
+  <circle cx="300" cy="240" r="100" fill="#ffffff" opacity="0.85"/>
+  <path d="M 140 540 Q 300 380 460 540 L 460 600 L 140 600 Z" fill="#ffffff" opacity="0.85"/>
+  <text x="300" y="450" font-family="'Noto Sans KR', system-ui, sans-serif" font-size="32" font-weight="700" fill="#5a3d1a" text-anchor="middle">교장 선생님 사진</text>
+</svg>

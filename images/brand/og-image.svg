@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="60%" stop-color="#15294a"/>
+      <stop offset="100%" stop-color="#0f1f38"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0bd80"/>
+      <stop offset="100%" stop-color="#c89b5f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- 장식 원 -->
+  <circle cx="1050" cy="120" r="220" fill="#ffffff" opacity="0.04"/>
+  <circle cx="150" cy="560" r="180" fill="#ffffff" opacity="0.04"/>
+
+  <!-- 상단 골드 라인 -->
+  <rect x="0" y="0" width="1200" height="8" fill="url(#gold)"/>
+
+  <!-- 엠블럼 -->
+  <g transform="translate(600,210)">
+    <circle r="84" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <!-- 책 + 십자가 모티프 -->
+    <path d="M -42 18 Q 0 4 42 18 L 42 -22 Q 0 -36 -42 -22 Z" fill="#ffffff" opacity="0.92"/>
+    <line x1="0" y1="-30" x2="0" y2="14" stroke="#1e3a5f" stroke-width="5"/>
+    <line x1="-16" y1="-14" x2="16" y2="-14" stroke="#1e3a5f" stroke-width="5"/>
+  </g>
+
+  <!-- 학교명 (영문, 래스터 안전) -->
+  <text x="600" y="375" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700"
+        fill="#ffffff" letter-spacing="2">DREAM HANEUL SCHOOL</text>
+
+  <!-- 골드 구분선 -->
+  <rect x="510" y="408" width="180" height="3" fill="url(#gold)"/>
+
+  <!-- 태그라인 -->
+  <text x="600" y="468" text-anchor="middle"
+        font-family="Verdana, Geneva, sans-serif" font-size="30"
+        fill="#e0bd80" letter-spacing="6">FAITH  ·  LEARNING  ·  COMMUNITY</text>
+
+  <!-- 하단 부제 -->
+  <text x="600" y="540" text-anchor="middle"
+        font-family="Verdana, Geneva, sans-serif" font-size="22"
+        fill="#ffffff" opacity="0.7" letter-spacing="3">A SCHOOL RUN BY OUR CHURCH</text>
+</svg>
