@@ -1,7 +1,7 @@
 ---
 title: 봄 소풍 — 함께 걷는 자연 나들이
 date: 2026-04-18
-category: 행사
+category: 학교 행사 및 일정
 cover: images/news/2026-04-picnic.svg
 summary: 따뜻한 봄날, 아이들과 함께한 봄 소풍 현장을 소개합니다.
 pinned: false

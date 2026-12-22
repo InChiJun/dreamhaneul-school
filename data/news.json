@@ -5,7 +5,7 @@
       "id": "2026-03-admission",
       "title": "2026학년도 신입생 모집 안내",
       "date": "2026-03-02",
-      "category": "공지",
+      "category": "학교 행사 및 일정",
       "cover": "images/news/2026-03-admission.svg",
       "summary": "드림하늘학교 2026학년도 신입생을 모집합니다. 접수 기간과 전형 일정을 확인해 주세요.",
       "pinned": true
@@ -14,7 +14,7 @@
       "id": "2026-05-newsletter",
       "title": "드림하늘학교 소식지 2026년 5월호",
       "date": "2026-05-01",
-      "category": "월간소식지",
+      "category": "학교 행사 및 일정",
       "cover": "images/news/2026-05-newsletter.svg",
       "summary": "5월 학교 소식 — 가정의 달 행사, 5월 학사 일정, 교장 목사님의 말씀을 전해드립니다.",
       "pinned": false
@@ -23,7 +23,7 @@
       "id": "2026-04-spring-picnic",
       "title": "봄 소풍 — 함께 걷는 자연 나들이",
       "date": "2026-04-18",
-      "category": "행사",
+      "category": "학교 행사 및 일정",
       "cover": "images/news/2026-04-picnic.svg",
       "summary": "따뜻한 봄날, 아이들과 함께한 봄 소풍 현장을 소개합니다.",
       "pinned": false

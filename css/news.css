@@ -53,8 +53,8 @@
   display: grid; gap: 20px;
   grid-template-columns: 1fr;
 }
-@media (min-width: 560px) { .news-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 880px) { .news-list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 560px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) { .news-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 880px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) { .news-list { grid-template-columns: repeat(3, 1fr); } }
 
 .news-empty {
   grid-column: 1 / -1; text-align: center;
@@ -210,7 +210,7 @@
   display: grid; gap: 12px; margin-top: 48px;
   grid-template-columns: 1fr;
 }
-@media (min-width: 560px) { .post-nav { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 560px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) { .post-nav { grid-template-columns: 1fr 1fr; } }
 .post-nav__link {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px 18px; border: 1px solid var(--color-border);
@@ -244,4 +244,10 @@ a.post-nav__link:hover {
 .post-error__msg { color: var(--color-text-soft); margin: 0 0 24px; }
 .post-error__actions {
   display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+
+/* PC 확대/축소 시 제목 크기 고정 (styles.css 의 'PC 확대/축소' 참고) */
+@media (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
+  .page-head__title { font-size: 2.5rem; }
+  .post-title { font-size: 2.1rem; }
 }

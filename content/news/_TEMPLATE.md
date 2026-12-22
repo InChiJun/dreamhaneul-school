@@ -1,7 +1,7 @@
 ---
 title: 여기에 게시물 제목을 입력하세요
 date: 2026-01-01
-category: 공지
+category: 학교 행사 및 일정
 cover: images/news/기본.svg
 summary: 목록에 보일 1~2줄 요약입니다. 비워두면 본문 앞부분이 자동으로 사용됩니다.
 pinned: false
@@ -28,7 +28,7 @@ frontmatter (맨 위 --- 사이) 항목 설명:
 
 - title    : (필수) 게시물 제목
 - date     : (필수) 발행일, YYYY-MM-DD 형식
-- category : 분류 — 예) 공지 / 행사 / 월간소식지
+- category : `학교 행사 및 일정` 또는 `학생 작품` (그대로 입력)
 - cover    : 목록 썸네일 이미지 경로 (생략 가능)
 - summary  : 목록 요약 (생략 시 본문에서 자동 생성)
 - pinned   : true 로 설정하면 목록 맨 위에 고정

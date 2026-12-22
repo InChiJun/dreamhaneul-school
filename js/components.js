@@ -25,6 +25,12 @@
     { key: 'news',  label: '학교 소식', href: 'news.html' },
   ];
 
+  /** 학교 소식 게시판 — key 는 주소(news.html?board=key), label 은 게시물의 category 값과 같아야 한다 */
+  window.NEWS_BOARDS = [
+    { key: 'events', label: '학교 행사 및 일정' },
+    { key: 'works',  label: '학생 작품' },
+  ];
+
   /** 브랜드/단체 정보 */
   const BRAND = {
     school:      '드림하늘학교',

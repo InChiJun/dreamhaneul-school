@@ -168,41 +168,39 @@
     start();
   }
 
-  /* ---------- 최근 소식 불러오기 (홈) ---------- */
-  loadNewsTeaser();
-  async function loadNewsTeaser() {
-    const box = document.getElementById('news-teaser');
+  /* ---------- 소식 게시판 미리보기 (홈) ---------- */
+  loadNewsBoards();
+  async function loadNewsBoards() {
+    const box = document.getElementById('news-boards');
     if (!box) return;
     try {
       const res = await fetch('data/news.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('manifest ' + res.status);
       const data = await res.json();
-      const posts = Array.isArray(data.posts) ? data.posts.slice(0, 3) : [];
-      if (posts.length === 0) {
-        box.innerHTML = '<p class="news-teaser__state">아직 등록된 소식이 없습니다.</p>';
-        return;
-      }
-      box.innerHTML = posts.map(teaserCard).join('');
+      const posts = Array.isArray(data.posts) ? data.posts : [];
+      box.innerHTML = window.NEWS_BOARDS.map((b) => boardCard(b, posts)).join('');
     } catch {
       box.innerHTML =
         '<p class="news-teaser__state">소식을 불러오지 못했습니다. 아래 버튼으로 소식 페이지를 확인해 주세요.</p>';
     }
   }
-  function teaserCard(p) {
-    const href = 'news-post.html?id=' + encodeURIComponent(p.id || '');
-    const thumb = p.cover
-      ? `<img class="news-teaser__thumb" src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">`
+  /* 게시판마다 가장 최근 글 하나를 보여주고, 누르면 그 게시판의 글 목록으로 이동 */
+  function boardCard(board, posts) {
+    const latest = posts
+      .filter((p) => p.category === board.label)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+    const thumb = latest && latest.cover
+      ? `<img class="news-teaser__thumb" src="${esc(latest.cover)}" alt="" loading="lazy" decoding="async">`
       : '<div class="news-teaser__thumb" aria-hidden="true"></div>';
-    return `<a class="news-teaser__card" href="${esc(href)}">
+    const preview = latest
+      ? `<div class="news-teaser__meta"><span>${esc(formatDate(latest.date))}</span></div>
+        <p class="news-teaser__title">${esc(latest.title || '')}</p>
+        <p class="news-teaser__summary">${esc(latest.summary || '')}</p>`
+      : '<p class="news-teaser__summary">곧 새로운 글로 찾아뵙겠습니다.</p>';
+    return `<a class="news-teaser__card" href="news.html?board=${encodeURIComponent(board.key)}">
+      <h3 class="news-boards__name">${esc(board.label)} <span aria-hidden="true">›</span></h3>
       ${thumb}
-      <div class="news-teaser__body">
-        <div class="news-teaser__meta">
-          <span class="news-teaser__badge">${esc(p.category || '소식')}</span>
-          <span>${esc(formatDate(p.date))}</span>
-        </div>
-        <p class="news-teaser__title">${esc(p.title || '')}</p>
-        <p class="news-teaser__summary">${esc(p.summary || '')}</p>
-      </div>
+      <div class="news-teaser__body">${preview}</div>
     </a>`;
   }
 

@@ -59,11 +59,14 @@
       return;
     }
 
-    let filter = '전체';
+    // 주소의 ?board= 로 처음 보여줄 게시판을 정한다
+    const boards = window.NEWS_BOARDS;
+    const wanted = new URLSearchParams(location.search).get('board');
+    let filter = boards.find((b) => b.key === wanted)?.label || '전체';
     let shown = PAGE_SIZE;
 
     // 분류 필터 칩
-    const categories = ['전체', ...new Set(posts.map((p) => p.category || '소식'))];
+    const categories = ['전체', ...new Set([...boards.map((b) => b.label), ...posts.map((p) => p.category || '소식')])];
     if (filterEl) {
       filterEl.innerHTML = categories.map((c) =>
         `<button type="button" class="news-chip${c === filter ? ' is-active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
@@ -73,6 +76,8 @@
         if (!btn) return;
         filter = btn.dataset.cat;
         shown = PAGE_SIZE;
+        const key = boards.find((b) => b.label === filter)?.key;
+        history.replaceState(null, '', key ? `news.html?board=${key}` : 'news.html');
         filterEl.querySelectorAll('.news-chip').forEach((b) =>
           b.classList.toggle('is-active', b === btn));
         render();
@@ -89,7 +94,7 @@
         : posts.filter((p) => (p.category || '소식') === filter);
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<p class="news-empty">해당 분류의 소식이 없습니다.</p>';
+        listEl.innerHTML = '<p class="news-empty">아직 등록된 글이 없습니다.</p>';
         if (moreWrap) moreWrap.hidden = true;
         return;
       }
@@ -164,7 +169,7 @@
       : '<p>' + esc(bodyMd) + '</p>';
 
     // 문서 제목 / 메타
-    document.title = `${post.title} | ○○학교 소식`;
+    document.title = `${post.title} | 드림하늘학교 소식`;
     const crumb = document.getElementById('crumb-current');
     if (crumb) crumb.textContent = post.title;
 
@@ -214,7 +219,7 @@
   }
 
   function showDetailError(msg) {
-    document.title = '게시물을 열 수 없습니다 | ○○학교 소식';
+    document.title = '게시물을 열 수 없습니다 | 드림하늘학교 소식';
     const crumb = document.getElementById('crumb-current');
     if (crumb) crumb.textContent = '오류';
 

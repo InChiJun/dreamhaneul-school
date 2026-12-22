@@ -1,7 +1,7 @@
 ---
 title: 드림하늘학교 소식지 2026년 5월호
 date: 2026-05-01
-category: 월간소식지
+category: 학교 행사 및 일정
 cover: images/news/2026-05-newsletter.svg
 summary: 5월 학교 소식 — 가정의 달 행사, 5월 학사 일정, 교장 목사님의 말씀을 전해드립니다.
 pinned: false

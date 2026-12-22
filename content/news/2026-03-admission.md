@@ -1,7 +1,7 @@
 ---
 title: 2026학년도 신입생 모집 안내
 date: 2026-03-02
-category: 공지
+category: 학교 행사 및 일정
 cover: images/news/2026-03-admission.svg
 summary: 드림하늘학교 2026학년도 신입생을 모집합니다. 접수 기간과 전형 일정을 확인해 주세요.
 pinned: true
