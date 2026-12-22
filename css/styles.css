@@ -20,7 +20,8 @@
 
   /* Typography */
   --font-sans: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Noto Serif KR', 'Times New Roman', serif;
+  --font-serif: 'Song Myung', 'Times New Roman', serif;   /* 제목·표어 (굵기 400 하나뿐) */
+  --font-poem: 'Gowun Batang', 'Times New Roman', serif;  /* 교장 인사말 */
 
   /* Layout */
   --max-width: 1200px;
@@ -54,7 +55,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 a { color: var(--color-primary); text-decoration: none; transition: color var(--duration) var(--ease); }
 a:hover { color: var(--color-accent-deep); }
-h1, h2, h3, h4 { font-family: var(--font-serif); margin: 0; line-height: 1.3; color: var(--color-text); }
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; margin: 0; line-height: 1.3; color: var(--color-text); }
 
 .container {
   width: 100%;
@@ -106,7 +107,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand__logo { width: 40px; height: 40px; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__name { font-family: var(--font-serif); font-weight: 700; font-size: 18px; color: var(--color-primary); }
+.brand__name { font-family: var(--font-serif); font-weight: 400; font-size: 18px; color: var(--color-primary); }
 .brand__sub { font-size: 11px; color: var(--color-text-soft); margin-top: 2px; }
 
 .nav-toggle {
@@ -209,7 +210,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .hero__caption-title { text-shadow: 0 1px 4px rgba(0,0,0,0.55); }
 .hero__caption-sub   { text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 .hero__caption-title {
-  font-family: var(--font-serif); font-weight: 700;
+  font-family: var(--font-serif); font-weight: 400;
   color: #fff; font-size: clamp(1.4rem, 4vw, 2.4rem);
   margin: 0 0 6px; line-height: 1.3;
 }
@@ -335,6 +336,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .greeting__credit { color: var(--color-text-soft); font-size: 14px; margin: 0; }
 .greeting__body p { margin: 0 0 14px; font-size: 1.02rem; }
 .greeting__body p:first-of-type { font-weight: 500; }
+.greeting__body p:not(.section__eyebrow) { font-family: var(--font-poem); font-size: 1.1rem; line-height: 1.8; }
 
 /* ---------- Gallery ---------- */
 .gallery {
@@ -389,7 +391,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   font-size: 12px; color: var(--color-text-soft);
 }
 .news-teaser__title {
-  font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem;
+  font-family: var(--font-serif); font-weight: 400; font-size: 1.05rem;
   color: var(--color-primary-dark); margin: 2px 0 0;
 }
 .news-teaser__summary {
@@ -500,7 +502,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 @media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
   .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
 }
-.footer__brand { margin: 0 0 4px; font-weight: 700; font-family: var(--font-serif); }
+.footer__brand { margin: 0 0 4px; font-weight: 400; font-family: var(--font-serif); }
 .footer__address { margin: 0; font-size: 13px; opacity: 0.78; }
 .footer__copy { margin: 0; font-size: 12px; opacity: 0.65; }
 
