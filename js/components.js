@@ -6,6 +6,7 @@
 
    사용:
      <site-header active="home"></site-header>   ← index.html
+     <site-header active="gallery"></site-header> ← gallery.html
      <site-header active="news"></site-header>   ← news.html, news-post.html
      <site-footer></site-footer>
      <site-overlay></site-overlay>
@@ -22,6 +23,7 @@
   /** 메뉴 항목 (모두 페이지 단위 링크 — 해시 앵커 없음) */
   const NAV_ITEMS = [
     { key: 'intro', label: '학교 소개', href: './' },
+    { key: 'gallery', label: '학교 생활', href: 'gallery.html' },
     { key: 'news',  label: '학교 소식', href: 'news.html' },
   ];
 
@@ -29,6 +31,15 @@
   window.NEWS_BOARDS = [
     { key: 'events', label: '학교 행사 및 일정' },
     { key: 'works',  label: '학생 작품' },
+  ];
+
+  /** 학교 생활 사진 분류 — key 는 주소(gallery.html?album=key), cover 는 첫 화면 대표 사진,
+      photos 는 { src: '사진 주소', alt: '사진 설명' } 목록 */
+  window.PHOTO_ALBUMS = [
+    { key: 'events',   label: '전체 행사 사진', cover: 'images/gallery/1.svg', photos: [] },
+    { key: 'disciple', label: '제자스쿨',       cover: 'images/gallery/2.svg', photos: [] },
+    { key: 'shema',    label: '쉐마스쿨',       cover: 'images/gallery/3.svg', photos: [] },
+    { key: 'ice',      label: '아이스쿨',       cover: 'images/gallery/4.svg', photos: [] },
   ];
 
   /** 브랜드/단체 정보 */

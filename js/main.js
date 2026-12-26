@@ -170,6 +170,14 @@
 
   /* ---------- 소식 게시판 미리보기 (홈) ---------- */
   loadNewsBoards();
+  const albumsEl = document.getElementById('photo-albums');
+  if (albumsEl) {
+    albumsEl.innerHTML = window.PHOTO_ALBUMS.map((a) => `<li><a href="gallery.html?album=${esc(a.key)}">
+      <img src="${esc(a.cover)}" alt="" width="800" height="600" loading="lazy" decoding="async">
+      <span class="gallery__name">${esc(a.label)} <span aria-hidden="true">›</span></span>
+    </a></li>`).join('');
+  }
+
   async function loadNewsBoards() {
     const box = document.getElementById('news-boards');
     if (!box) return;
