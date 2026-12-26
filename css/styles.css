@@ -339,8 +339,14 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .greeting__body p:not(.section__eyebrow) { font-family: var(--font-poem); font-size: 1.1rem; line-height: 1.8; }
 
 .greeting[hidden] { display: none; }
-.greeting__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0 16px; margin-bottom: 12px; }
-.greeting__head .btn { padding: 8px 16px; font-size: 14px; }
+/* 버튼은 GREETING 과 제목 사이 높이에 맞춰 오른쪽 끝에 둔다 (좁은 화면에서도 줄바꿈 없이) */
+.greeting__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.greeting__head .section__title { margin-bottom: 0; }
+.greeting__head .btn { margin-top: 12px; padding: 8px 16px; font-size: 14px; white-space: nowrap; }
+@media (max-width: 400px) {
+  .greeting__head .btn { padding: 8px 10px; font-size: 13px; }
+  .greeting__head .btn span { display: none; }
+}
 .greeting-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
 
 /* ---------- Gallery ---------- */
