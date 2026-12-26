@@ -504,7 +504,10 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   border: 1px dashed var(--color-border);
 }
 .map-placeholder p { margin: 0 0 4px; font-weight: 500; color: var(--color-primary); }
-.map-placeholder small { font-size: 12px; }
+.map-placeholder small { font-size: 13px; }
+.contact__naver-map { height: 320px; border-radius: var(--radius); overflow: hidden; }
+.map-label { padding: 8px 12px; font-size: 14px; font-weight: 700; color: var(--color-primary-dark); }
+.map-link { display: flex; margin-top: 12px; }
 
 /* ---------- Footer ---------- */
 .site-footer {

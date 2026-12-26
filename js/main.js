@@ -261,6 +261,34 @@
     }
   }
 
+  /* ---------- 오시는 길: 네이버 지도 ---------- */
+  const mapEl = document.getElementById('naver-map');
+  if (mapEl && window.SCHOOL_MAP.clientId) {
+    const { clientId, lat, lng, name } = window.SCHOOL_MAP;
+    const card = mapEl.innerHTML;
+    // 인증에 실패하면 주소 카드로 되돌린다
+    window.navermap_authFailure = () => {
+      mapEl.className = 'map-placeholder';
+      mapEl.removeAttribute('style');
+      mapEl.innerHTML = card;
+    };
+    window.initSchoolMap = () => {
+      const maps = window.naver?.maps;
+      if (!maps) return;   // 인증 실패 시에도 호출될 수 있다
+      const position = new maps.LatLng(lat, lng);
+      mapEl.className = 'contact__naver-map';
+      mapEl.innerHTML = '';
+      // 페이지를 스크롤할 때 지도가 확대되지 않게 휠 확대는 끈다
+      const map = new maps.Map(mapEl, { center: position, zoom: 15, scrollWheel: false, zoomControl: true });
+      const marker = new maps.Marker({ position, map, title: name });
+      new maps.InfoWindow({ content: `<div class="map-label">${esc(name)}</div>` }).open(map, marker);
+    };
+    const s = document.createElement('script');
+    s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(clientId)}&callback=initSchoolMap`;
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
   /* ---------- Toast ---------- */
   const toastEl = document.getElementById('toast');
   let toastTimer;

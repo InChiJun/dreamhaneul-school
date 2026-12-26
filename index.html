@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap"></noscript>
 
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=488e7ea5">
 
   <!-- 구조화 데이터 (검색엔진/공유 시 학교 정보 인식) -->
   <script type="application/ld+json">
@@ -61,7 +61,7 @@
   </script>
 
   <!-- 사이트 공통 컴포넌트(헤더·푸터·플로팅 UI) — 본문 파싱 전 동기 로드 -->
-  <script src="js/components.js"></script>
+  <script src="js/components.js?v=7faab3e6"></script>
 </head>
 <body>
   <site-header active="home"></site-header>
@@ -249,10 +249,13 @@
             </div>
           </dl>
           <div class="contact__map">
-            <div class="map-placeholder">
-              <p>지도 준비 중입니다</p>
-              <small>학교 위치 지도가 곧 추가됩니다.</small>
+            <div id="naver-map" class="map-placeholder">
+              <div>
+                <p>드림하늘학교</p>
+                <small>경기 포천시 일동면 사기막길 130</small>
+              </div>
             </div>
+            <a class="btn btn--primary map-link" href="https://naver.me/xtgdbYIe" target="_blank" rel="noopener">네이버 지도에서 보기 · 길찾기</a>
           </div>
         </div>
       </div>
@@ -263,6 +266,6 @@
   <site-footer></site-footer>
   <site-overlay></site-overlay>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=a0bf4433" defer></script>
 </body>
 </html>
