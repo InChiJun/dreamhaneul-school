@@ -44,7 +44,7 @@
 
   /** 오시는 길 지도. clientId 는 네이버 클라우드 Maps 의 Client ID (공개되는 값, 등록한 도메인에서만 동작).
       Client Secret 은 절대 넣지 않는다. 비어 있으면 지도 대신 주소 카드가 보인다. */
-  window.SCHOOL_MAP = { clientId: '', lat: 37.9623932, lng: 127.3432475, name: '드림하늘학교' };
+  window.SCHOOL_MAP = { clientId: 'zxtfjyc220', lat: 37.9623932, lng: 127.3432475, name: '드림하늘학교' };
 
   /** 브랜드/단체 정보 */
   const BRAND = {

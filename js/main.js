@@ -272,9 +272,9 @@
       mapEl.removeAttribute('style');
       mapEl.innerHTML = card;
     };
-    window.initSchoolMap = () => {
+    const drawMap = () => {
       const maps = window.naver?.maps;
-      if (!maps) return;   // 인증 실패 시에도 호출될 수 있다
+      if (!maps) return;
       const position = new maps.LatLng(lat, lng);
       mapEl.className = 'contact__naver-map';
       mapEl.innerHTML = '';
@@ -284,7 +284,8 @@
       new maps.InfoWindow({ content: `<div class="map-label">${esc(name)}</div>` }).open(map, marker);
     };
     const s = document.createElement('script');
-    s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(clientId)}&callback=initSchoolMap`;
+    s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(clientId)}`;
+    s.onload = drawMap;   // callback 파라미터는 naver.maps 가 준비되기 전에 불려서 쓰지 않는다
     s.async = true;
     document.head.appendChild(s);
   }
