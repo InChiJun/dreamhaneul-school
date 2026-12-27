@@ -370,7 +370,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* 2열에서 홀수로 남는 마지막 카드는 가운데에 둔다 */
 .gallery--albums li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 @media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
-  .gallery--albums { grid-template-columns: repeat(5, 1fr); }
+  .gallery--five { grid-template-columns: repeat(5, 1fr); }
   .gallery--albums li:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
 }
 .gallery--albums a { display: block; height: 100%; }

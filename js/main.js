@@ -172,7 +172,7 @@
   loadNewsBoards();
   const albumsEl = document.getElementById('photo-albums');
   if (albumsEl) {
-    albumsEl.innerHTML = window.PHOTO_ALBUMS.map((a) => `<li><a href="${esc(window.PHOTO_ALBUM_URL)}?album=${esc(a.key)}">
+    albumsEl.innerHTML = window.PHOTO_ALBUMS.filter((a) => !(a.hideOnHome && 'home' in albumsEl.dataset)).map((a) => `<li><a href="${esc(window.PHOTO_ALBUM_URL)}?album=${esc(a.key)}">
       <img src="${esc(window.PHOTO_ALBUM_URL)}cover/${esc(a.key)}.jpg" data-fallback="${esc(a.cover)}" alt="" width="800" height="600" loading="lazy" decoding="async">
       <span class="gallery__name">${esc(a.label)} <span aria-hidden="true">›</span></span>
     </a></li>`).join('');
