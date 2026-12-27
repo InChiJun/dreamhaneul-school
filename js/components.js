@@ -33,8 +33,9 @@
     { key: 'works',  label: '학생 작품' },
   ];
 
-  /** 학교 생활 사진 분류 — cover 는 누구나 보는 대표 사진, 누르면 비밀번호 앨범(PHOTO_ALBUM_URL?album=key)이 열린다.
-      앨범은 이 저장소가 아닌 별도 사이트이며, 학생 사진은 이 저장소에 넣지 않는다. */
+  /** 학교 생활 사진 분류 — 누르면 사진 앨범(PHOTO_ALBUM_URL?album=key)이 열린다.
+      대표 사진은 앨범의 첫 사진(cover/key.jpg)을 불러오고, 못 불러오면 cover 그림을 보여준다.
+      학생 사진은 앨범에만 두고 이 저장소에는 넣지 않는다. */
   window.PHOTO_ALBUM_URL = 'https://album.dreamhaneul-school.com/';
   window.PHOTO_ALBUMS = [
     { key: 'events',   label: '전체 행사 사진', cover: 'images/gallery/1.svg' },
