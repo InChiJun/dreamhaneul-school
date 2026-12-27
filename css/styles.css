@@ -457,9 +457,6 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .account-card__actions {
   display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;
 }
-.account-card__note {
-  margin: 14px 0 0; font-size: 12px; color: var(--color-text-soft); line-height: 1.6;
-}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
