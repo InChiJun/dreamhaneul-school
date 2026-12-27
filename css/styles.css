@@ -365,6 +365,12 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 /* 첫 화면의 분류 카드: 대표 사진 + 이름 */
 .gallery--albums li { aspect-ratio: auto; background: #fff; }
+/* 2열에서 홀수로 남는 마지막 카드는 가운데에 둔다 */
+.gallery--albums li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+@media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
+  .gallery--albums { grid-template-columns: repeat(5, 1fr); }
+  .gallery--albums li:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
+}
 .gallery--albums a { display: block; height: 100%; }
 .gallery--albums img { height: auto; aspect-ratio: 4 / 3; }
 .gallery__name {
