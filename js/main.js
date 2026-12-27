@@ -221,7 +221,7 @@
       const label = btn.getAttribute('data-copy-label') || '내용';
       if (!target) return;
 
-      const text = (target.textContent || '').trim();
+      const text = (target.textContent || '').trim().replace(/(\d)\s+(?=\d)/g, '$1');   // 계좌번호는 띄어쓰기 없이 복사
       const ok = await copyToClipboard(text);
 
       if (ok) {
