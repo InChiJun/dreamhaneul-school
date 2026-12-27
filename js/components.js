@@ -42,7 +42,7 @@
     { key: 'disciple', label: '제자스쿨',       cover: 'images/gallery/2.svg' },
     { key: 'shema',    label: '쉐마스쿨',       cover: 'images/gallery/3.svg' },
     { key: 'ice',      label: '아이스쿨',       cover: 'images/gallery/4.svg' },
-    { key: 'etc',      label: '기타',           cover: 'images/gallery/5.svg', hideOnHome: true },  // 메인 페이지에는 안 보임
+    { key: 'etc',      label: '기타',           cover: 'images/gallery/5.svg', albumOnly: true },  // 홈페이지에는 안 보이고 앨범에만 있음
   ];
 
   /** 오시는 길 지도. clientId 는 네이버 클라우드 Maps 의 Client ID (공개되는 값, 등록한 도메인에서만 동작).
