@@ -33,13 +33,14 @@
     { key: 'works',  label: '학생 작품' },
   ];
 
-  /** 학교 생활 사진 분류 — key 는 주소(gallery.html?album=key), cover 는 첫 화면 대표 사진,
-      photos 는 { src: '사진 주소', alt: '사진 설명' } 목록 */
+  /** 학교 생활 사진 분류 — cover 는 누구나 보는 대표 사진, 누르면 비밀번호 앨범(PHOTO_ALBUM_URL?album=key)이 열린다.
+      앨범은 이 저장소가 아닌 별도 사이트이며, 학생 사진은 이 저장소에 넣지 않는다. */
+  window.PHOTO_ALBUM_URL = 'https://album.dreamhaneul-school.com/';
   window.PHOTO_ALBUMS = [
-    { key: 'events',   label: '전체 행사 사진', cover: 'images/gallery/1.svg', photos: [] },
-    { key: 'disciple', label: '제자스쿨',       cover: 'images/gallery/2.svg', photos: [] },
-    { key: 'shema',    label: '쉐마스쿨',       cover: 'images/gallery/3.svg', photos: [] },
-    { key: 'ice',      label: '아이스쿨',       cover: 'images/gallery/4.svg', photos: [] },
+    { key: 'events',   label: '전체 행사 사진', cover: 'images/gallery/1.svg' },
+    { key: 'disciple', label: '제자스쿨',       cover: 'images/gallery/2.svg' },
+    { key: 'shema',    label: '쉐마스쿨',       cover: 'images/gallery/3.svg' },
+    { key: 'ice',      label: '아이스쿨',       cover: 'images/gallery/4.svg' },
   ];
 
   /** 오시는 길 지도. clientId 는 네이버 클라우드 Maps 의 Client ID (공개되는 값, 등록한 도메인에서만 동작).
