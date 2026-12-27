@@ -325,7 +325,7 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 @media (min-width: 880px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
   .greeting { grid-template-columns: minmax(260px, 320px) 1fr; gap: 56px; align-items: center; }
 }
-.greeting--letter { align-items: start; }  /* 긴 글은 사진을 위쪽에 맞춘다 */
+.greeting--letter { align-items: start; }  /* 인사말 페이지: 두 사람의 사진 위치가 같도록 위쪽에 맞춘다 */
 .greeting--letter .greeting__sign { text-align: right; margin-top: 28px; }
 .greeting__photo {
   display: flex; flex-direction: column; align-items: center; gap: 12px;
