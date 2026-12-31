@@ -168,14 +168,13 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   /* Chrome 에서 aspect-ratio + max-height 가 함께 있으면
      height 가 잘릴 때 width 까지 같이 줄어들어 오른쪽에 부모 배경(남색)이
      비치는 버그가 있음. max-height 를 빼고 aspect-ratio 만 사용. */
-  aspect-ratio: 16 / 10;          /* 모바일 */
+  /* 모바일: 높이를 정하지 않는다 (사진 전체 + 그 아래 문구) */
 }
 @media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
   .hero__viewport { aspect-ratio: 16 / 7; } /* 데스크톱: 파노라마 */
 }
 /* aspect-ratio 미지원 구형 Safari 폴백 */
 @supports not (aspect-ratio: 1 / 1) {
-  .hero__viewport { aspect-ratio: auto; height: 60vw; }
   @media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
     .hero__viewport { height: 43.75vw; }
   }
@@ -187,34 +186,38 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .hero__slide {
   position: relative;
   flex: 0 0 100%;
-  height: 100%;
   overflow: hidden;
   background: var(--color-primary-dark); /* 안전망: 이미지가 어떤 이유로든 빈틈 남겨도 같은 색으로 메움 */
 }
-.hero__slide img {
-  position: absolute; inset: 0;        /* 빈틈 없이 슬라이드 전체를 덮도록 */
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: center;
-  display: block;
-}
-.hero__caption {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  padding: 24px 20px 72px;  /* 아래쪽은 일시정지 버튼 자리 */
-  /* 그라데이션이 우측까지 똑같이 어둡게 깔리지 않게, 좌하단에서 우상단으로 빠르게 투명해짐 */
-  background: linear-gradient(to top right,
-    rgba(0,0,0,0.65) 0%,
-    rgba(0,0,0,0.35) 35%,
-    rgba(0,0,0,0)    65%);
-  color: #fff;
-}
+/* 모바일: 얼굴이 문구에 가리지 않도록 사진은 자르지 않고, 문구는 사진 아래에 둔다 */
+.hero__slide img { display: block; width: 100%; height: auto; }
+.hero__caption { padding: 14px 16px 68px; color: #fff; text-align: center; }  /* 아래쪽은 일시정지 버튼 자리 */
 .hero__caption-title { text-shadow: 0 1px 4px rgba(0,0,0,0.55); }
 .hero__caption-sub   { text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 .hero__caption-title {
   font-family: var(--font-serif); font-weight: 400;
-  color: #fff; font-size: clamp(1.4rem, 4vw, 2.4rem);
+  color: #fff; font-size: clamp(0.95rem, 4.6vw, 1.6rem);
   margin: 0 0 6px; line-height: 1.3;
 }
-.hero__caption-sub { margin: 0; opacity: 0.92; font-size: clamp(0.9rem, 2vw, 1.1rem); }
+.hero__caption-sub { margin: 0; opacity: 0.92; font-size: clamp(0.65rem, 3.2vw, 1rem); }
+@media (min-width: 720px), (hover: hover) and (pointer: fine) and (min-device-width: 500px) {
+  .hero__slide { height: 100%; }
+  .hero__slide img {
+    position: absolute; inset: 0;        /* 빈틈 없이 슬라이드 전체를 덮도록. 보이는 위치는 HTML 의 object-position */
+    height: 100%; object-fit: cover;
+  }
+  .hero__caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 24px 20px 72px; text-align: left;
+    /* 그라데이션이 우측까지 똑같이 어둡게 깔리지 않게, 좌하단에서 우상단으로 빠르게 투명해짐 */
+    background: linear-gradient(to top right,
+      rgba(0,0,0,0.65) 0%,
+      rgba(0,0,0,0.35) 35%,
+      rgba(0,0,0,0)    65%);
+  }
+  .hero__caption-title { font-size: clamp(1.4rem, 4vw, 2.4rem); }
+  .hero__caption-sub { font-size: clamp(0.9rem, 2vw, 1.1rem); }
+}
 
 .hero__nav {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -268,8 +271,10 @@ section[id], [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .hero__dots {
   position: absolute; left: 0; right: 0; bottom: 14px;
   display: flex; justify-content: center; gap: 4px;
+  pointer-events: none;   /* 빈 부분이 일시정지 버튼을 가리지 않게 한다 */
 }
 .hero__dots button {
+  pointer-events: auto;
   width: 28px; height: 28px; padding: 9px;
   border-radius: 999px;
   background-color: rgba(255,255,255,0.55);
